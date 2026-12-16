@@ -116,10 +116,11 @@ export const resolve = (textDocument, offset, name, completionItem) => {
       : QuoteString.quoteString(name)
   const text = textDocument.text
   let hasOpenPropertyQuote = false
+  let hasExistingClosingQuote = false
   if (completionItem.kind === 1 && baseSnippet.startsWith('"')) {
     const afterCursor = text.slice(offset)
     hasOpenPropertyQuote = isInsideString(text, offset)
-    const hasExistingClosingQuote = afterCursor.startsWith('"')
+    hasExistingClosingQuote = afterCursor.startsWith('"')
     if (hasOpenPropertyQuote) {
       baseSnippet = baseSnippet.slice(1)
       if (hasExistingClosingQuote) {
@@ -146,8 +147,17 @@ export const resolve = (textDocument, offset, name, completionItem) => {
   const valueEndOffset = isColorThemeValue
     ? getStringEndOffset(text, offset)
     : offset
+  // A key-only snippet (`"key": `) is completed by typing a value, so it never gets a comma.
+  // A key snippet with a default value does, unless an existing closing quote
+  // after the cursor would end up on the wrong side of the comma.
+  const isPropertyKeyWithValue =
+    completionItem.kind === 1 && !baseSnippet.endsWith(': ')
+  const canAppendComma =
+    completionItem.kind !== 1 ||
+    (isPropertyKeyWithValue &&
+      !(hasOpenPropertyQuote && hasExistingClosingQuote))
   const resolvedSnippet =
-    completionItem.kind !== 1 &&
+    canAppendComma &&
     ShouldAppendPropertyComma.shouldAppendPropertyComma(
       text,
       offset,

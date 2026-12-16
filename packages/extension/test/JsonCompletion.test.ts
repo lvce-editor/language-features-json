@@ -174,3 +174,67 @@ test('queries contributed theme ids again for each completion request', async ()
   ])
   expect(getColorThemeNames).toHaveBeenCalledTimes(2)
 })
+
+test.each([
+  ['a following property', '{\n\n"editor.lineHeight": 20}', 2, true],
+  [
+    'a following property after a comment',
+    '{\n/* note */\n"editor.lineHeight": 20}',
+    2,
+    true,
+  ],
+  ['the closing brace', '{\n}', 2, false],
+  ['an existing comma', '{\n, "editor.lineHeight": 20}', 2, false],
+])(
+  'adds a comma to a property key with a default value before %s',
+  (_description, text, offset, expectComma) => {
+    const result = JsonCompletion.resolve({ text }, offset, 'editor.cache', {
+      kind: 1,
+      label: 'editor.cache',
+      snippet: '"editor.cache": true',
+    })
+    expect(result.snippet).toBe(
+      expectComma ? '"editor.cache": true,' : '"editor.cache": true',
+    )
+  },
+)
+
+test('does not add a comma to a property key without a value', () => {
+  const text = '{\n\n"editor.lineHeight": 20}'
+  const result = JsonCompletion.resolve({ text }, 2, 'editor.cache', {
+    kind: 1,
+    label: 'editor.cache',
+    snippet: '"editor.cache": ',
+  })
+  expect(result.snippet).toBe('"editor.cache": ')
+})
+
+test('does not put a comma inside an existing closing quote', () => {
+  const text = '{"scroll"\n"editor.lineHeight": 20}'
+  const result = JsonCompletion.resolve(
+    { text },
+    '{"scroll'.length,
+    'scrollSpeed',
+    {
+      kind: 1,
+      label: 'scrollSpeed',
+      snippet: '"scrollSpeed": 5',
+    },
+  )
+  expect(result.snippet).toBe('scrollSpeed: 5')
+})
+
+test('adds a comma after an open property quote before a following property', () => {
+  const text = '{"scroll\n"editor.lineHeight": 20}'
+  const result = JsonCompletion.resolve(
+    { text },
+    '{"scroll'.length,
+    'scrollSpeed',
+    {
+      kind: 1,
+      label: 'scrollSpeed',
+      snippet: '"scrollSpeed": 5',
+    },
+  )
+  expect(result.snippet).toBe('scrollSpeed": 5,')
+})
