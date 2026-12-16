@@ -25,3 +25,8 @@ fs.copyFileSync(
   path.join(root, 'packages', 'e2e', 'fixtures', 'knip.schema.json'),
   path.join(targetDirectory, 'knip.schema.json'),
 )
+
+fs.copyFileSync(
+  path.join(root, 'packages', 'e2e', 'fixtures', 'testrc.schema.json'),
+  path.join(targetDirectory, 'testrc.schema.json'),
+)

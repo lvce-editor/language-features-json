@@ -12,6 +12,7 @@
   ],
   "browser": "dist/languageFeaturesJsonMain.js",
   "isolated": true,
+  "contentSecurityPolicy": ["connect-src 'self' https:"],
   "icon": "./icon.png",
   "commands": [],
   "completionProviders": [

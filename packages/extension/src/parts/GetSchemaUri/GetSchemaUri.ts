@@ -1,3 +1,5 @@
+import { getContributedSchemaUri } from '../GetContributedSchemaUri/GetContributedSchemaUri.ts'
+
 export const settingsSchemaUri = 'builtin-settings://settings.schema.json'
 
 const schemaPropertyPattern = /^\s*\{\s*"\$schema"\s*:\s*("(?:[^"\\]|\\.)*")/
@@ -46,5 +48,5 @@ export const getSchemaUri = async (uri: string, text = '') => {
   if (uri.endsWith('tsconfig.json')) {
     return 'src/tsconfig.schema.json'
   }
-  return ''
+  return getContributedSchemaUri(uri)
 }

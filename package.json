@@ -32,5 +32,10 @@
   "prettier": {
     "semi": false,
     "singleQuote": true
+  },
+  "overrides": {
+    "@lvce-editor/api": {
+      "@lvce-editor/rpc": "6.24.0"
+    }
   }
 }

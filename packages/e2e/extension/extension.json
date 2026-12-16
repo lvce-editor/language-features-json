@@ -12,6 +12,7 @@
   ],
   "browser": "dist/languageFeaturesJsonMain.js",
   "isolated": true,
+  "contentSecurityPolicy": ["connect-src 'self' https:"],
   "commands": [],
   "completionProviders": [
     {
@@ -81,6 +82,16 @@
     {
       "id": "json",
       "extensions": [".json"]
+    },
+    {
+      "id": "json",
+      "fileNames": [".testrc"]
+    }
+  ],
+  "jsonValidation": [
+    {
+      "fileMatch": ".testrc",
+      "url": "./dist/testrc.schema.json"
     }
   ]
 }
