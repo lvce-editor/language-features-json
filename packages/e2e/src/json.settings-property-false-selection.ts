@@ -16,7 +16,9 @@ export const test: Test = async ({
   await FileSystem.writeFile(uri, '{}')
   await Workspace.setPath(tmpDir)
   await Main.openUri(uri)
+  await Editor.shouldHaveText('{}')
   await Editor.setCursor(0, 1)
+  await Editor.shouldHaveSelections(new Uint32Array([0, 1, 0, 1]))
 
   await Editor.openCompletion()
   await expect(Locator('.EditorCompletionItem').nth(3)).toHaveText(

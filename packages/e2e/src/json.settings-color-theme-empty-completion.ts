@@ -17,7 +17,10 @@ export const test: Test = async ({
   await FileSystem.writeFile(uri, text)
   await Workspace.setPath(tmpDir)
   await Main.openUri(uri)
-  await Editor.setCursor(0, text.indexOf('""') + 1)
+  await Editor.shouldHaveText(text)
+  const cursor = text.indexOf('""') + 1
+  await Editor.setCursor(0, cursor)
+  await Editor.shouldHaveSelections(new Uint32Array([0, cursor, 0, cursor]))
 
   await Editor.openCompletion()
   const items = Locator('.EditorCompletionItem')
