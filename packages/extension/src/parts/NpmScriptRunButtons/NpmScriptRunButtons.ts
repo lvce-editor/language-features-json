@@ -29,11 +29,9 @@ export const getPackageDirectory = (uri: string): string | undefined => {
   } catch {
     return undefined
   }
-  if (url.protocol !== 'file:') {
-    return undefined
-  }
+  // The editor uses the document's scheme (file:, memfs: in tests). Only absolute paths can be a working directory.
   const path = decodeURIComponent(url.pathname)
-  if (!path.endsWith('/package.json')) {
+  if (!path.startsWith('/') || !path.endsWith('/package.json')) {
     return undefined
   }
   const directory = path.slice(0, -'/package.json'.length)
