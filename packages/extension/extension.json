@@ -13,8 +13,14 @@
   "browser": "dist/languageFeaturesJsonMain.js",
   "isolated": true,
   "contentSecurityPolicy": ["connect-src 'self' https:"],
+  "permissions": ["terminal.execute"],
   "icon": "./icon.png",
-  "commands": [],
+  "commands": [
+    {
+      "id": "json.runNpmScript",
+      "internal": true
+    }
+  ],
   "completionProviders": [
     {
       "id": "json.provideCompletions.json",
