@@ -1,6 +1,7 @@
 {
   "id": "builtin.language-features-json",
   "name": "Language Features json",
+  "workerName": "Language Features JSON",
   "description": "Provides rich language support for JSON files",
   "activation": [
     "onLanguage:json",
